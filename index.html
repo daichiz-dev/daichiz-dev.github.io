@@ -176,7 +176,49 @@
   footer { padding: 40px 0 60px; }
   footer .fnote { font-family: var(--mono); font-size: 12px; color: var(--faint); }
 
+
+  /* ---- Case studies ---- */
+  .case { background: var(--panel); border: 1px solid var(--hair); border-radius: 4px; padding: 34px 36px; }
+  .case + .case { margin-top: 26px; }
+  .case h3 { font-size: 23px; font-weight: 660; letter-spacing: -0.01em; max-width: 30ch; }
+  .case .role { font-size: 13.5px; color: var(--muted); margin: 10px 0 0; max-width: 70ch; }
+  .case h4 { font-size: 15px; font-weight: 660; margin: 26px 0 0; }
+  .case p { font-size: 15.5px; color: #2C3138; margin: 8px 0 0; max-width: 68ch; }
+  .case ul { margin: 8px 0 0; padding-left: 20px; max-width: 68ch; }
+  .case li { font-size: 15.5px; color: #2C3138; margin-top: 6px; }
+  figure { margin: 24px 0 0; padding: 20px 22px; background: var(--paper); border: 1px solid var(--hair); border-radius: 4px; }
+  figcaption { font-size: 13px; color: var(--muted); margin-top: 14px; max-width: 74ch; }
+  .flow { display: grid; grid-template-columns: 1fr 24px 1.5fr 24px 1.5fr; align-items: center; gap: 8px; }
+  .flow .arrow { text-align: center; color: var(--faint); font-size: 18px; }
+  .flow .col { display: grid; gap: 8px; }
+  .flow .down { text-align: center; color: var(--faint); font-size: 13px; line-height: 1; }
+  .node { background: var(--panel); border: 1px solid var(--hair); border-radius: 3px; padding: 10px 12px; font-size: 13.5px; line-height: 1.45; }
+  .node b { display: block; font-weight: 640; }
+  .node span { color: var(--muted); }
+  .node.key { border-color: rgba(27,77,216,0.45); }
+  .bars { display: grid; gap: 16px; }
+  .bar-lbl { display: flex; justify-content: space-between; gap: 14px; font-size: 13.5px; }
+  .bar-lbl b { font-weight: 620; }
+  .bar-lbl span { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .bar { display: flex; gap: 2px; height: 16px; margin-top: 6px; }
+  .bar i { display: block; border-radius: 2px; }
+  .bar .hit { background: var(--accent); }
+  .bar .miss { background: var(--crit); }
+  .key-row { display: flex; gap: 18px; margin-bottom: 16px; font-size: 13px; color: var(--muted); }
+  .key-row i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 7px; }
+
+  .tools { border-top: 1px solid var(--hair); margin: 0; }
+  .tools div { display: grid; grid-template-columns: 230px 1fr; gap: 20px; padding: 11px 0; border-bottom: 1px solid var(--hair); font-size: 14px; }
+  .tools dt { font-weight: 620; }
+  .tools dd { margin: 0; color: var(--muted); }
+  .tools a { overflow-wrap: anywhere; }
+
   @media (max-width: 720px) {
+    .case { padding: 24px 20px; }
+    figure { padding: 16px; }
+    .flow { grid-template-columns: 1fr; }
+    .flow .arrow { transform: rotate(90deg); }
+    .tools div { grid-template-columns: 1fr; gap: 2px; }
     .loop { grid-template-columns: 1fr 1fr; }
     .principles { grid-template-columns: 1fr; }
     .proj .grid { grid-template-columns: 1fr; }
@@ -190,24 +232,22 @@
     <div class="topbar">
       <span class="id">ZAHA · DAICHI</span>
       <span class="links">
-        <a href="https://github.com/daichiz-dev">github/daichiz-dev</a>
+        <a href="https://github.com/daichiz-dev">github.com/daichiz-dev</a>
         <span>Fukuoka, JP</span>
       </span>
     </div>
     <div class="hero">
       <span class="eyebrow">AI Engineering Portfolio</span>
-      <h1>I build production AI systems by engineering the agent loop.</h1>
+      <h1>I build AI systems, and the checks that show when they are wrong.</h1>
       <p class="lede">
-        AI / ML engineer working in Python × GCP × generative AI. My development
-        happens inside <strong>Claude Code</strong> — but as a built environment:
-        ~20 custom skills (some adapted from public ones), 18 role-separated subagents, and hooks that gate
-        changes before they land. I also open-sourced parts of this setup.
+        AI engineer working in Python, TypeScript, and Google Cloud. AI coding agents write much of my code.
+        I set the direction and the acceptance criteria, have separate agents try to break the result, and decide what ships.
       </p>
       <div class="meta-row">
         <span class="chip">AI <b>evaluation</b> &amp; verification</span>
         <span class="chip">Python · TypeScript · <b>Google Cloud</b></span>
-        <span class="chip"><b>60→5 min</b> response time at prior role (estimate)</span>
-        <span class="chip"><b>9</b> public OSS repos</span>
+        
+        <span class="chip"><b>9</b> public repositories</span>
       </div>
     </div>
   </div>
@@ -217,7 +257,86 @@
 
 <section>
   <div class="wrap">
-    <div class="sec-head"><span class="num">01</span><h2>How I develop with Claude Code</h2></div>
+    <div class="sec-head"><span class="num">01</span><h2>Two problems, in depth</h2></div>
+
+    <article class="case">
+      <h3>The check that passed because it never ran</h3>
+      <p class="role">My part: I questioned the first fix, set the review rules, and made the decision to merge. AI agents wrote the code and reviewed it.</p>
+
+      <h4>What was wrong</h4>
+      <p>A pre-deploy script ran ten checks. If a tool was missing, the script skipped that check, printed that everything was OK, and exited with code 0. One syntax check pointed to a file that had never existed in the repository, so it had never run at all.</p>
+      <p>The first fix added one missing tool to the requirements file, and it passed review. I asked whether it was really the best fix. A second reviewer then found the larger problem: the script could not tell "passed" from "not checked".</p>
+
+      <h4>What changed</h4>
+      <ul>
+        <li>A check that cannot run is now a failure. That covers a missing tool, a missing folder, and zero files to check.</li>
+        <li>The script counts passed tests. pytest can exit with code 0 even when every test was skipped, so the exit code alone is not proof.</li>
+        <li>The undefined-name check must first catch a planted error. Only then does it look at the real files.</li>
+      </ul>
+
+      <h4>Testing the check itself</h4>
+      <p>We broke the scripts one place at a time and counted how many breaks the new tests caught. Our own list looked finished at 26 of 26. Then an independent reviewer agent wrote 32 breaks that were not on our list, and 9 got through.</p>
+      <figure>
+        <div class="key-row"><span><i style="background:var(--accent)"></i>Caught</span><span><i style="background:var(--crit)"></i>Got through</span></div>
+        <div class="bars">
+        <div><div class="bar-lbl"><b>Our list, early run</b><span>22 of 24 caught</span></div><div class="bar"><i class="hit" style="flex:22"></i><i class="miss" style="flex:2"></i></div></div>
+        <div><div class="bar-lbl"><b>Our list, after fixes</b><span>26 of 26 caught</span></div><div class="bar"><i class="hit" style="flex:26"></i></div></div>
+        <div><div class="bar-lbl"><b>Independent reviewer's list</b><span>23 of 32 caught</span></div><div class="bar"><i class="hit" style="flex:23"></i><i class="miss" style="flex:9"></i></div></div>
+        <div><div class="bar-lbl"><b>Our list, final</b><span>29 of 29 caught</span></div><div class="bar"><i class="hit" style="flex:29"></i></div></div>
+        </div>
+        <figcaption>Three of the 9 were closed and added to the list. The reviewer classed the other 6 as acceptable limits. A script produced the counts for our own list, because an earlier count made by hand was wrong.</figcaption>
+      </figure>
+
+      <h4>The trade-offs</h4>
+      <p>Machines without the test tools used to pass. They now fail until someone installs them, and that is intended. We left two gaps for later changes: the script does not notice a large drop in the number of tests, and the front-end checks have no minimum test count.</p>
+
+      <h4>What I took from it</h4>
+      <p>A perfect score on your own list of defects measures the list. Since then, reviewer agents have also written their own.</p>
+    </article>
+
+    <article class="case">
+      <h3>The score that moved when nothing had changed</h3>
+      <p class="role">My part: I approved the approach and the spending limit. AI agents wrote the code, on top of a tool that a colleague started.</p>
+
+      <h4>What was wrong</h4>
+      <p>The tool asks a multimodal model how far a retouched photo has moved from the original, and shows the answer as a percentage. We sent the same photos more than once. For 6 of 30 sample pairs, the score moved by 15 points or more. A reviewer who saw only one answer had no way to know that.</p>
+
+      <h4>What changed</h4>
+      <figure>
+        <div class="flow">
+          <div class="node"><b>One photo pair</b><span>original and retouched</span></div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="col">
+            <div class="node">Model call 1</div>
+            <div class="down" aria-hidden="true">↓</div>
+            <div class="node">Model call 2</div>
+            <div class="down" aria-hidden="true">↓</div>
+            <div class="node">Model call 3</div>
+          </div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="col">
+            <div class="node key"><b>Overall score</b><span>mean of the answers</span></div>
+            <div class="node key"><b>Five separate ratings</b><span>median of the answers</span></div>
+          </div>
+        </div>
+        <figcaption>The calls run one after another. If some fail, the tool combines the answers it has. If all fail, it shows no AI result.</figcaption>
+      </figure>
+
+      <h4>The trade-offs</h4>
+      <ul>
+        <li><b>Cost:</b> each pair costs about three times as much. The limit per call stayed the same, and I approved a higher limit per pair.</li>
+        <li><b>Time:</b> calls made at the same time would be faster. We run them in order, so that the cost of one call is settled before the next one starts. If too little time is left, the tool does not start another call.</li>
+      </ul>
+
+      <h4>What it does not solve</h4>
+      <p>Three answers can agree and still be wrong. Repeating a question reduces random movement, not bias, so a person still makes the final call. I also have no matching "after" figure for the 30 pairs, so I do not claim one here.</p>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="num">02</span><h2>How I develop with Claude Code</h2></div>
     <p class="sec-intro">
       Coding agents often fail quietly: a job stops, a number goes unchecked, code goes unread. My workflow separates the agent that writes the code from the agent that checks it.
     </p>
@@ -231,43 +350,38 @@
       <div class="step">
         <div class="k">02 · GENERATE</div>
         <div class="t">Agent implements</div>
-        <div class="d">Subagents build against a spec, test-first. Seams agreed up front so tests land on the critical paths.</div>
+        <div class="d">Subagents build against a spec, test-first. Test boundaries are agreed first, so tests cover the critical paths.</div>
       </div>
       <div class="step judge">
         <div class="k">03 · JUDGE</div>
         <div class="t">Adversarial verify</div>
-        <div class="d">A separate read-only agent treats the work as <em>assume-broken</em> and tries to disprove it.</div>
+        <div class="d">A separate read-only agent assumes the work is broken and tries to prove it.</div>
       </div>
       <div class="step">
         <div class="k">04 · SHIP</div>
         <div class="t">Human checkpoint</div>
-        <div class="d">Never auto-merge. A pre-deploy hook runs lint / types / tests. I make the call, then the change goes out.</div>
+        <div class="d">Never auto-merge. Hooks run lint, type checks, and tests. I make the call, then the change goes out.</div>
       </div>
     </div>
 
     <div class="principles">
-      <div class="principle"><span class="mark">//</span><div class="body"><b>Separate generator from judge.</b> <span>Code-reviewer and an "assume broken" verifier are distinct agents from the one that wrote the code.</span></div></div>
+      <div class="principle"><span class="mark">//</span><div class="body"><b>Separate generator from judge.</b> <span>The code reviewer and the verifier are different agents from the one that wrote the code.</span></div></div>
       <div class="principle"><span class="mark">//</span><div class="body"><b>Write the limits before an unattended run.</b> <span>Run and retry limits are set up front.</span></div></div>
-      <div class="principle"><span class="mark">//</span><div class="body"><b>"Zero" is a claim, not a fact.</b> <span>A self-audit skill checks whether a zero is really zero or a failed fetch, before anything ships.</span></div></div>
-      <div class="principle"><span class="mark">//</span><div class="body"><b>Watch for silent death.</b> <span>A watchdog scans every scheduled job each morning and surfaces the ones that quietly died.</span></div></div>
+      <div class="principle"><span class="mark">//</span><div class="body"><b>"Zero" is a claim, not a fact.</b> <span>Before a report goes out, a self-audit skill asks whether a zero is real or a failed fetch.</span></div></div>
+      <div class="principle"><span class="mark">//</span><div class="body"><b>Watch for silent death.</b> <span>A watchdog monitors scheduled jobs and reports the ones that have stopped.</span></div></div>
     </div>
 
-    <div class="readout" aria-label="Example watchdog output">
-<span class="line">$ launchd-watchdog  <span class="dim"># example output</span></span>
-<span class="line"><span class="ok">OK  14</span>  /  <span class="warn">WARN 2</span>  /  scanning scheduled automations</span>
-<span class="line"><span class="dim">— a job that stopped firing weeks ago is no longer invisible</span></span>
-    </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="sec-head"><span class="num">02</span><h2>Systems built — in detail</h2></div>
+    <div class="sec-head"><span class="num">03</span><h2>Systems built</h2></div>
     <p class="sec-intro">
-      Employers, internal system names and contract clients are withheld; the systems themselves and their outcomes are described. Several run on one shared platform; others are standalone tools. AI-forward systems are marked.
+      Employers, internal system names and contract clients are withheld; the systems themselves and their outcomes are described. Several run on one shared platform; others are standalone tools.
     </p>
 
-    <div class="grp-head ai"><span class="gt">AI systems</span><span class="gd">— the AI-forward work, highlighted</span></div>
+    <div class="grp-head ai"><span class="gt">AI systems</span></div>
     <div class="gallery">
 
       <div class="proj">
@@ -277,9 +391,9 @@
         </div>
         <div class="grid">
           <div class="field wide"><div class="lbl">Problem</div><div class="val">Reviewers needed a consistent way to judge how far a retouched photo had moved from the original.</div></div>
-          <div class="field"><div class="lbl">Approach</div><div class="val">A multimodal model scores each pair and explains why, alongside separate image measurements. When one AI score varied by 15 points or more on repeat runs for 6 of 30 sample pairs, I had the model judge each pair three times and combined the results.</div></div>
+          <div class="field"><div class="lbl">Approach</div><div class="val">Built on a tool that a colleague started. A multimodal model gives an overall score and five ratings, and a separate check detects body-line changes. Each pair is judged three times, as described above.</div></div>
           <div class="field"><div class="lbl">Outcome</div><div class="val"><div class="metrics"><span class="metric tnum">in production (Dec 2026)</span><span class="metric tnum">1 false alarm in 612 runs on unedited bodies</span><span class="metric tnum">80 of 85 caught in a 5%-slimmed set</span></div></div></div>
-          <div class="field cc"><div class="lbl">Measurement note</div><div class="val">The body-outline figures come from tests run before the final adjustments. The screen tells reviewers that changes can be missed.</div></div>
+          <div class="field cc"><div class="lbl">Measurement note</div><div class="val">The body-line figures come from tests run before the final adjustments. The screen tells reviewers that changes can be missed.</div></div>
         </div>
       </div>
 
@@ -303,24 +417,12 @@
         </div>
         <div class="grid">
           <div class="field wide"><div class="lbl">Problem</div><div class="val">A guided chat that runs on a local LLM and an embedding model only, and must answer from real data without inventing figures — a hallucinated amount is a business incident.</div></div>
-          <div class="field"><div class="lbl">Approach</div><div class="val">Runs on a local LLM (Gemma) and an embedding model only: structured filters narrow the candidates, vector search finds the closest matches, the LLM composes the conversation, and a guard checks the amounts in the answer against the source data.</div></div>
+          <div class="field"><div class="lbl">Approach</div><div class="val">Structured filters narrow the candidates, vector search finds the closest matches, and a local LLM (Gemma) writes the reply. A guard checks the amounts in the reply against the source data.</div></div>
           <div class="field"><div class="lbl">Outcome</div><div class="val"><div class="metrics"><span class="metric">integration tests 7/7 on real hardware</span><span class="metric">60 concurrent connections, zero errors</span><span class="metric">released as an internal system</span></div></div></div>
           <div class="field cc"><div class="lbl">Claude Code</div><div class="val">Developed inside Claude Code with the generator / judge separation described above.</div></div>
         </div>
       </div>
 
-      <div class="proj">
-        <div class="proj-top">
-          <h3>Flight-booking AI &amp; actuals analytics</h3>
-          <span class="ai-badge">AI core</span>
-        </div>
-        <div class="grid">
-          <div class="field wide"><div class="lbl">Problem</div><div class="val">Travel arrangement was manual, and real spend wasn't visible to management in any structured form.</div></div>
-          <div class="field"><div class="lbl">Approach</div><div class="val">An AI-assisted booking flow plus an actuals pipeline that ingests real application history into BigQuery for management dashboards.</div></div>
-          <div class="field"><div class="lbl">Outcome</div><div class="val"><div class="metrics"><span class="metric">past applications searchable in one place</span></div></div></div>
-          <div class="field cc"><div class="lbl">Claude Code</div><div class="val">Built and verified data-first — every figure traced back to source rows.</div></div>
-        </div>
-      </div>
 
       <div class="proj">
         <div class="proj-top">
@@ -339,7 +441,7 @@
 
     <div class="platform-panel">
       <div class="pt">A shared platform for several departments</div>
-      <p>I design and run the platform (FastAPI, BigQuery, React). The tools below share its sign-in, permissions, and deployment.</p>
+      <p>I design and run the platform (FastAPI, BigQuery, React). Its apps share sign-in, permissions, and one data layer.</p>
     </div>
 
     <div class="grp-head"><span class="gt">Systems on the platform</span></div>
@@ -347,12 +449,24 @@
 
       <div class="proj">
         <div class="proj-top">
+          <h3>Applicant tracking system</h3>
+          <span class="tag">Production</span>
+        </div>
+        <div class="grid">
+          <div class="field wide"><div class="lbl">Problem</div><div class="val">A recruiting team tracked applicants in spreadsheets.</div></div>
+          <div class="field"><div class="lbl">Approach</div><div class="val">An internal system (FastAPI, React, Cloud SQL) that reads application emails with an LLM and registers the applicants.</div></div>
+          <div class="field"><div class="lbl">Outcome</div><div class="val"><div class="metrics"><span class="metric tnum">about 20 users in the first month</span><span class="metric">old process being retired in stages</span></div></div></div>
+        </div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-top">
           <h3>Sales &amp; SEO analytics</h3>
           <span class="tag">Production</span>
         </div>
         <div class="grid">
-          <div class="field wide"><div class="lbl">Problem</div><div class="val">Ranking, ad-spend and sales signals were scattered; sales had no single operational dashboard, and rank-tracking config gaps went unnoticed.</div></div>
-          <div class="field"><div class="lbl">Approach</div><div class="val">FastAPI + SQLAlchemy on BigQuery, React 19 front end, GA4 / Search Console / ValueSERP ingestion on Cloud Run.</div></div>
+          <div class="field wide"><div class="lbl">Problem</div><div class="val">Search rankings and sales figures were in separate places, and the screens were slow to load.</div></div>
+          <div class="field"><div class="lbl">Approach</div><div class="val">FastAPI, SQLAlchemy, BigQuery, and a React 19 front end on Cloud Run, with data from GA4, Search Console, and ValueSERP.</div></div>
           <div class="field"><div class="lbl">Outcome</div><div class="val"><div class="metrics"><span class="metric tnum">12 screens: up to 8.4 s → about 0.1 s</span><span class="metric tnum">16,807-line API → 13 routers</span></div></div></div>
           <div class="field cc"><div class="lbl">Claude Code</div><div class="val">Drove the large refactor inside Claude Code; pre-commit / pre-push hooks enforced the quality gate.</div></div>
         </div>
@@ -367,61 +481,13 @@
           <div class="field wide"><div class="lbl">Problem</div><div class="val">Fragile scraping fed the analytics layer, and silent ETL failures could go unnoticed until wrong numbers surfaced.</div></div>
           <div class="field"><div class="lbl">Approach</div><div class="val">Retired scraping for a direct source-DB connection (cp932-aware), split collection into parallel Cloud Run Jobs, and wrote health checks for silent failures.</div></div>
           <div class="field"><div class="lbl">Outcome</div><div class="val"><div class="metrics"><span class="metric">scraping replaced by hourly database loads</span></div></div></div>
-          <div class="field cc"><div class="lbl">Claude Code</div><div class="val">Silent failures like these are what the monitoring patterns in my OSS kit target.</div></div>
+          <div class="field cc"><div class="lbl">Open source</div><div class="val">The silent-failure-checks repository below targets failures like these.</div></div>
         </div>
       </div>
 
     </div>
 
-    <div class="sys-grid" style="margin-top:14px">
-      <div class="sys">
-        <div class="sh"><h4>Recruiting ATS</h4></div>
-        <div class="desc">A hiring-management system that parses application emails with LLM extraction and auto-registers candidates.</div>
-        <div class="row2"><b>Tech:</b> LLM email extraction<br><b>Status:</b> production — the recruiting team migrated from the old process (being retired in stages); ~20 users in the first month</div>
-      </div>
-      <div class="sys">
-        <div class="sh"><h4>Recruiting analytics</h4></div>
-        <div class="desc">Reconciles interview schedules with a separate data source via hashed-name matching to analyze inflow, interviews, hires and re-engagement.</div>
-        <div class="row2"><b>Tech:</b> hashed-name reconciliation · BigQuery</div>
-      </div>
-      <div class="sys">
-        <div class="sh"><h4>Front-desk board</h4></div>
-        <div class="desc">A front-desk board with a confirm-before-submit step and searchable history.</div>
-        <div class="row2"><b>Tech:</b> confirm popup · searchable history · role-based permissions</div>
-      </div>
-      <div class="sys">
-        <div class="sh"><h4>IT cost management</h4></div>
-        <div class="desc">Auto-ingests cloud spend and PDF invoices into one place, subscriptions included, for a single view of IT cost.</div>
-        <div class="row2"><b>Tech:</b> GCP cost auto-ingest + PDF parsing · subscription tracking<br><b>Status:</b> production</div>
-      </div>
-      <div class="sys">
-        <div class="sh"><h4>Ad-cost management</h4></div>
-        <div class="desc">Lets a department self-upload ad-spend data and manage it without engineering involvement — fully self-running once shipped.</div>
-        <div class="row2"><b>Tech:</b> self-upload workflow<br><b>Status:</b> complete, self-operating</div>
-      </div>
-      <div class="sys">
-        <div class="sh"><h4>Production-dept system</h4></div>
-        <div class="desc">Handles the production team's assessment, ad-effect measurement and asset management.</div>
-        <div class="row2"><b>Status:</b> in operation</div>
-      </div>
-      <div class="sys aisys">
-        <div class="sh"><h4>SNS analytics aggregation</h4><span class="ai-badge">AI-adjacent</span></div>
-        <div class="desc">Collects and aggregates cross-platform social-video metrics and makes collection logs visible.</div>
-        <div class="row2"><b>Tech:</b> Apify · launchd · GCS logs · chat alerts<br><b>Note:</b> a candidate for standalone SaaS</div>
-      </div>
-      <div class="sys">
-        <div class="sh"><h4>In-app feedback</h4></div>
-        <div class="desc">Lets users file bug reports directly from the screen they're on, routed to the right place with notifications.</div>
-        <div class="row2"><b>Tech:</b> in-screen capture · notification routing<br><b>Status:</b> production</div>
-      </div>
-      <div class="sys">
-        <div class="sh"><h4>Opportunity &amp; reservation analytics</h4></div>
-        <div class="desc">Opportunity-loss analysis and a reservation board running on the shared platform.</div>
-        <div class="row2"><b>Tech:</b> FastAPI + BigQuery<br><b>Status:</b> in operation</div>
-      </div>
-    </div>
-
-    <div class="grp-head"><span class="gt">Standalone products</span><span class="gd">— separate repos, not on the platform</span></div>
+    <div class="grp-head"><span class="gt">Standalone product</span><span class="gd">— separate repository, not on the platform</span></div>
     <div class="gallery">
       <div class="proj">
         <div class="proj-top">
@@ -432,26 +498,8 @@
           <div class="field wide"><div class="lbl">Problem</div><div class="val">Listings had to be updated by hand on many external platforms. It was slow and error-prone, and a wrong write is destructive.</div></div>
           <div class="field"><div class="lbl">Approach</div><div class="val">Parallel Playwright automation with a dry-run → production gate, read-back verification before any write is trusted, Fernet-encrypted credentials, and a DB-keepalive watchdog.</div></div>
           <div class="field"><div class="lbl">Outcome</div><div class="val"><div class="metrics"><span class="metric tnum">full-rollout trial: 563 runs, no test failures</span></div></div></div>
-          <div class="field cc"><div class="lbl">Claude Code</div><div class="val">Its safe-write pattern is the basis of the open-source safe-rpa-kit below.</div></div>
+          <div class="field cc"><div class="lbl">Open source</div><div class="val">Its safe-write pattern is the basis of the open-source safe-rpa-kit below.</div></div>
         </div>
-      </div>
-    </div>
-
-    <div class="sys-grid" style="margin-top:14px">
-      <div class="sys">
-        <div class="sh"><h4>Engagement bot — cloud migration</h4></div>
-        <div class="desc">Moved an engagement bot to a serverless cloud setup and fixed a paging failure caused by an upstream URL change.</div>
-        <div class="row2"><b>Tech:</b> Cloud Run Jobs · GCS FUSE · Firestore · Google-login dashboard</div>
-      </div>
-      <div class="sys aisys">
-        <div class="sh"><h4>Video auto-editor (MVP)</h4><span class="ai-badge">AI-adjacent</span></div>
-        <div class="desc">An MVP that automates editing of stream recordings by combining transcription (Whisper) with an LLM (Claude); refined over three passes on a 64-minute recording.</div>
-        <div class="row2"><b>Tech:</b> Whisper · FFmpeg · LLM<br><b>Status:</b> MVP</div>
-      </div>
-      <div class="sys">
-        <div class="sh"><h4>Photoshop UXP plugin (prototype)</h4></div>
-        <div class="desc">A UXP plugin for internal Photoshop work.</div>
-        <div class="row2"><b>Tech:</b> Photoshop UXP<br><b>Status:</b> prototype</div>
       </div>
     </div>
 
@@ -479,11 +527,22 @@
           <div class="field wide"><div class="lbl">Approach</div><div class="val">Feature design, pseudo-labeling, XGBoost with <b>SHAP</b> explanations, and statistical testing. When the data for the original labels was unavailable, I designed a new labeling method that was adopted after expert review.</div></div>
           <div class="field"><div class="lbl">Outcome</div><div class="val"><div class="metrics"><span class="metric tnum">190,725 of 190,725 rows matched after porting</span><span class="metric tnum">accepted Sep 2026</span></div></div></div>
           <div class="field"><div class="lbl">Handover</div><div class="val">A retraining kit, verified to reproduce the adopted model's predictions in a fresh environment.</div></div>
-          <div class="field cc"><div class="lbl">Verification-first</div><div class="val">I built the evaluation harness myself and reported the gap between predicted-label and true-label precision, rather than citing the flattering self-consistent figure.</div></div>
+          <div class="field cc"><div class="lbl">Verification-first</div><div class="val">One early precision figure looked perfect only because it was based on the model's own predictions. I reported the lower figure, measured against the pseudo-labels, as well.</div></div>
         </div>
       </div>
 
     </div>
+
+    <div class="grp-head"><span class="gt">Smaller tools</span></div>
+    <dl class="tools">
+      <div><dt>Recruiting analytics</dt><dd>Matches records across systems to analyze applications, interviews, and hires.</dd></div>
+      <div><dt>Flight booking</dt><dd>Automates flight quotes and logging, and visualizes past request statistics.</dd></div>
+      <div><dt>IT cost tracking</dt><dd>Collects cloud costs and PDF invoices into one view.</dd></div>
+      <div><dt>Ad cost management</dt><dd>Brings ad spending data into one place to view and manage.</dd></div>
+      <div><dt>Social video metrics</dt><dd>Automates social and video metrics collection into a dashboard tab.</dd></div>
+      <div><dt>In-app feedback</dt><dd>Lets users report a problem from the screen they are on.</dd></div>
+      <div><dt>Video auto-editor (MVP)</dt><dd>Edits stream recordings with Whisper, FFmpeg, and an LLM.</dd></div>
+    </dl>
 
     <div class="grp-head"><span class="gt">Prior role</span></div>
     <div class="gallery">
@@ -506,63 +565,39 @@
 
 <section>
   <div class="wrap">
-    <div class="sec-head"><span class="num">03</span><h2>Open source</h2></div>
+    <div class="sec-head"><span class="num">04</span><h2>Open source</h2></div>
     <p class="sec-intro">
       Generic versions of patterns I use at work, with no business logic or credentials. A few skills are adapted from public ones.
     </p>
     <div class="oss">
       <div class="card lead">
-        <h3>claude-code-ops-kit</h3>
-        <p>Operating machinery for running AI coding agents semi-autonomously without silent rot: a launchd watchdog, discipline skills (grill / self-audit / systematic-debugging), an assume-broken verifier subagent, and the Loop Engineering write-up.</p>
-        <span class="lic">MIT · github.com/daichiz-dev/claude-code-ops-kit</span>
+        <h3><a href="https://github.com/daichiz-dev/oboegaki">oboegaki</a></h3>
+        <p>Long-term memory for AI agents in plain Markdown files. When a source file changes, a check fails until a person reviews and approves it again. One Python file, no network calls, 55 tests.</p>
+        <span class="lic">MIT</span>
       </div>
       <div class="card lead">
-        <h3>safe-rpa-kit</h3>
-        <p>Safe-by-default browser automation: dry-run default, a fail-closed write gate, and read-back verification — so writes are off by default and not trusted until re-read.</p>
-        <span class="lic">MIT · github.com/daichiz-dev/safe-rpa-kit</span>
-      </div>
-      <div class="card lead">
-        <h3>silent-failure-checks</h3>
-        <p>Lightweight declarative data-quality checks specialized for silent failures: empty-write-disguised-as-fresh, regression-vs-chronic, and two-source reconciliation.</p>
-        <span class="lic">MIT · github.com/daichiz-dev/silent-failure-checks</span>
-      </div>
-      <div class="card">
-        <h3>fastapi-llm-rag-starter</h3>
-        <p>FastAPI + RAG starter with pluggable LLM providers (Claude / Gemini), ChromaDB, and offline-runnable tests.</p>
-        <span class="lic">github.com/daichiz-dev/fastapi-llm-rag-starter</span>
-      </div>
-      <div class="card">
-        <h3>idempotent-backfill-pattern</h3>
-        <p>Daily sync and weekly backfill that converge on one dedup-by-latest upsert, so re-running any range is safe.</p>
-        <span class="lic">MIT · github.com/daichiz-dev/idempotent-backfill-pattern</span>
-      </div>
-      <div class="card">
-        <h3>fernet-versioned-secrets</h3>
-        <p>Versioned Fernet secret encryption (enc:v1: prefix) with backward-compatible plaintext passthrough for gradual, low-risk rollout.</p>
-        <span class="lic">MIT · github.com/daichiz-dev/fernet-versioned-secrets</span>
-      </div>
-      <div class="card">
-        <h3>cloud-run-jobs-etl-scaffold</h3>
-        <p>One Docker image, N Cloud Run Jobs dispatched by an env var — a scaffold for parallel ETL with Scheduler wiring and the env-reset gotchas documented.</p>
-        <span class="lic">MIT · github.com/daichiz-dev/cloud-run-jobs-etl-scaffold</span>
-      </div>
-      <div class="card">
-        <h3>oboegaki</h3>
-        <p>File-based long-term memory for AI agents: one fact per file with an index, so context survives across sessions. 55 tests.</p>
-        <span class="lic">MIT · github.com/daichiz-dev/oboegaki</span>
-      </div>
-      <div class="card">
-        <h3>phash-dedup</h3>
-        <p>Perceptual-hash near-duplicate image clustering: DCT pHash + Hamming threshold + Union-Find to collapse duplicates to one representative.</p>
-        <span class="lic">MIT · github.com/daichiz-dev/phash-dedup</span>
+        <h3><a href="https://github.com/daichiz-dev/claude-code-ops-kit">claude-code-ops-kit</a></h3>
+        <p>Skills, reviewer agents, and a job watchdog for running coding agents over long periods. The README lists the silent failure that each part is there to stop.</p>
+        <span class="lic">MIT</span>
       </div>
     </div>
+
+    <div class="grp-head"><span class="gt">Small reference implementations</span></div>
+    <dl class="tools">
+      <div><dt><a href="https://github.com/daichiz-dev/safe-rpa-kit">safe-rpa-kit</a></dt><dd>Browser automation that writes nothing by default and reads back every write.</dd></div>
+      <div><dt><a href="https://github.com/daichiz-dev/silent-failure-checks">silent-failure-checks</a></dt><dd>Data-quality checks for loads that look fresh but are empty or wrong.</dd></div>
+      <div><dt><a href="https://github.com/daichiz-dev/idempotent-backfill-pattern">idempotent-backfill-pattern</a></dt><dd>Daily sync and weekly backfill that are safe to run again.</dd></div>
+      <div><dt><a href="https://github.com/daichiz-dev/fernet-versioned-secrets">fernet-versioned-secrets</a></dt><dd>Versioned secret encryption that can be rolled out gradually.</dd></div>
+      <div><dt><a href="https://github.com/daichiz-dev/cloud-run-jobs-etl-scaffold">cloud-run-jobs-etl-scaffold</a></dt><dd>One Docker image that runs several Cloud Run Jobs in parallel.</dd></div>
+      <div><dt><a href="https://github.com/daichiz-dev/phash-dedup">phash-dedup</a></dt><dd>Groups near-duplicate images by perceptual hash.</dd></div>
+      <div><dt><a href="https://github.com/daichiz-dev/fastapi-llm-rag-starter">fastapi-llm-rag-starter</a></dt><dd>A FastAPI and RAG starter that works with Claude or Gemini.</dd></div>
+    </dl>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="sec-head"><span class="num">04</span><h2>Stack</h2></div>
+    <div class="sec-head"><span class="num">05</span><h2>Stack</h2></div>
     <div class="stack">
       <div class="row"><div class="k">Agent dev</div><div class="v">Claude Code (Max plan) — custom skills, role-separated subagents, PreToolUse / PostToolUse hooks, MCP, parallel agents · Codex · Gemini / Antigravity · Cursor</div></div>
       <div class="row"><div class="k">Language</div><div class="v">Python (FastAPI, asyncio, SQLAlchemy 2.0 + Alembic, pydantic v2) · TypeScript · Node (ESM)</div></div>
