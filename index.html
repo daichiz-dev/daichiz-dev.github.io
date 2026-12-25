@@ -153,7 +153,7 @@
   .grp-head .gt { font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); font-weight: 600; }
   .grp-head .gd { font-size: 13px; color: var(--muted); }
   .grp-head.ai .gt { color: var(--accent); }
-  .platform-panel { background: var(--panel); border: 1px solid var(--hair); border-left: 3px solid var(--accent); border-radius: 4px; padding: 20px 24px; margin-bottom: 6px; }
+  .platform-panel { background: var(--panel); border: 1px solid var(--hair); border-left: 3px solid var(--accent); border-radius: 4px; padding: 20px 24px; margin: 14px 0 6px; }
   .platform-panel .pt { font-weight: 650; font-size: 17px; }
   .platform-panel p { font-size: 14px; color: var(--muted); margin: 8px 0 0; max-width: 74ch; }
   .sys-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -196,21 +196,18 @@
     </div>
     <div class="hero">
       <span class="eyebrow">AI Engineering Portfolio</span>
-      <h1>I build production AI systems by engineering the agent loop, not just prompting it.</h1>
+      <h1>I build production AI systems by engineering the agent loop.</h1>
       <p class="lede">
         AI / ML engineer working in Python × GCP × generative AI. My development
         happens inside <strong>Claude Code</strong> — but as a built environment:
         ~20 custom skills (some adapted from public ones), 18 role-separated subagents, and hooks that gate
-        changes before they land. The result is <strong>solo output at team scale</strong>, and a
-        discipline I extracted and open-sourced. This page shows the work and the
-        method behind it.
+        changes before they land. I also open-sourced parts of this setup.
       </p>
       <div class="meta-row">
-        <span class="chip"><b>22</b> locations · <b>11</b> departments served</span>
-        <span class="chip"><b>9</b> daily Cloud Run Jobs</span>
-        <span class="chip"><b>60→5 min</b> at prior role (12×)</span>
+        <span class="chip">AI <b>evaluation</b> &amp; verification</span>
+        <span class="chip">Python · TypeScript · <b>Google Cloud</b></span>
+        <span class="chip"><b>60→5 min</b> response time at prior role (estimate)</span>
         <span class="chip"><b>9</b> public OSS repos</span>
-        <span class="chip">generative AI → <b>physical AI</b></span>
       </div>
     </div>
   </div>
@@ -222,10 +219,7 @@
   <div class="wrap">
     <div class="sec-head"><span class="num">01</span><h2>How I develop with Claude Code</h2></div>
     <p class="sec-intro">
-      The risk of a coding agent isn't a dramatic crash — it's the quiet failure:
-      the job that silently stopped, the number nobody re-checked, the code nobody
-      reads anymore. My workflow is built to make those loud. The core move is
-      separating the hand that writes from the eye that judges.
+      Coding agents often fail quietly: a job stops, a number goes unchecked, code goes unread. My workflow separates the agent that writes the code from the agent that checks it.
     </p>
 
     <div class="loop">
@@ -242,7 +236,7 @@
       <div class="step judge">
         <div class="k">03 · JUDGE</div>
         <div class="t">Adversarial verify</div>
-        <div class="d">A separate read-only agent treats the work as <em>assume-broken</em> and tries to disprove it. Not the author grading its own homework.</div>
+        <div class="d">A separate read-only agent treats the work as <em>assume-broken</em> and tries to disprove it.</div>
       </div>
       <div class="step">
         <div class="k">04 · SHIP</div>
@@ -253,13 +247,13 @@
 
     <div class="principles">
       <div class="principle"><span class="mark">//</span><div class="body"><b>Separate generator from judge.</b> <span>Code-reviewer and an "assume broken" verifier are distinct agents from the one that wrote the code.</span></div></div>
-      <div class="principle"><span class="mark">//</span><div class="body"><b>Write the limits before an unattended run.</b> <span>Per-run and retry ceilings are declared up front, not discovered mid-thrash.</span></div></div>
+      <div class="principle"><span class="mark">//</span><div class="body"><b>Write the limits before an unattended run.</b> <span>Run and retry limits are set up front.</span></div></div>
       <div class="principle"><span class="mark">//</span><div class="body"><b>"Zero" is a claim, not a fact.</b> <span>A self-audit skill checks whether a zero is really zero or a failed fetch, before anything ships.</span></div></div>
       <div class="principle"><span class="mark">//</span><div class="body"><b>Watch for silent death.</b> <span>A watchdog scans every scheduled job each morning and surfaces the ones that quietly died.</span></div></div>
     </div>
 
     <div class="readout" aria-label="Example watchdog output">
-<span class="line">$ launchd-watchdog  <span class="dim"># every morning, read-only</span></span>
+<span class="line">$ launchd-watchdog  <span class="dim"># example output</span></span>
 <span class="line"><span class="ok">OK  14</span>  /  <span class="warn">WARN 2</span>  /  scanning scheduled automations</span>
 <span class="line"><span class="dim">— a job that stopped firing weeks ago is no longer invisible</span></span>
     </div>
@@ -270,9 +264,7 @@
   <div class="wrap">
     <div class="sec-head"><span class="num">02</span><h2>Systems built — in detail</h2></div>
     <p class="sec-intro">
-      The current employer, its internal system names and the contract clients are withheld; the systems themselves and their outcomes are described. These are
-      distinct systems — not features of one app. Several run on a shared platform
-      I architect; others are standalone products. AI-forward systems are marked.
+      Employers, internal system names and contract clients are withheld; the systems themselves and their outcomes are described. Several run on one shared platform; others are standalone tools. AI-forward systems are marked.
     </p>
 
     <div class="grp-head ai"><span class="gt">AI systems</span><span class="gd">— the AI-forward work, highlighted</span></div>
@@ -280,26 +272,39 @@
 
       <div class="proj">
         <div class="proj-top">
-          <h3>Diffusion image-editing tool</h3>
+          <h3>AI image-evaluation tool</h3>
           <span class="ai-badge">AI core</span>
         </div>
         <div class="grid">
-          <div class="field wide"><div class="lbl">Problem</div><div class="val">A business image-editing task needed consistent, reproducible edits at volume — too slow and uneven by hand.</div></div>
-          <div class="field"><div class="lbl">Approach</div><div class="val">Diffusion-based editing (PyTorch, Diffusers, Transformers, Gradio, Florence-2) with GGUF quantization (Q2–Q8) for 12GB-VRAM machines, Lightning LoRA 4-step generation, JP→ZH/EN prompt auto-translation, and seed / temperature control for reproducibility.</div></div>
-          <div class="field"><div class="lbl">Outcome</div><div class="val"><div class="metrics"><span class="metric tnum">2m30s → 41s / image (70%)</span><span class="metric">low- &amp; high-VRAM pipelines</span></div></div></div>
-          <div class="field cc"><div class="lbl">Why it matters</div><div class="val">Same diffusion / VLM muscle that got me recruited onto the physical-AI research program below.</div></div>
+          <div class="field wide"><div class="lbl">Problem</div><div class="val">Reviewers needed a consistent way to judge how far a retouched photo had moved from the original.</div></div>
+          <div class="field"><div class="lbl">Approach</div><div class="val">A multimodal model scores each pair and explains why, alongside separate image measurements. When one AI score varied by 15 points or more on repeat runs for 6 of 30 sample pairs, I had the model judge each pair three times and combined the results.</div></div>
+          <div class="field"><div class="lbl">Outcome</div><div class="val"><div class="metrics"><span class="metric tnum">in production (Dec 2026)</span><span class="metric tnum">1 false alarm in 612 runs on unedited bodies</span><span class="metric tnum">80 of 85 caught in a 5%-slimmed set</span></div></div></div>
+          <div class="field cc"><div class="lbl">Measurement note</div><div class="val">The body-outline figures come from tests run before the final adjustments. The screen tells reviewers that changes can be missed.</div></div>
         </div>
       </div>
 
       <div class="proj">
         <div class="proj-top">
-          <h3>Local-LLM guided-chat prototype with guardrails</h3>
+          <h3>Diffusion image-editing tool</h3>
+          <span class="ai-badge">AI core</span>
+        </div>
+        <div class="grid">
+          <div class="field wide"><div class="lbl">Problem</div><div class="val">A business image-editing task needed consistent, reproducible edits at volume.</div></div>
+          <div class="field"><div class="lbl">Approach</div><div class="val">Diffusion-based editing (PyTorch, Diffusers, Transformers, Gradio, Florence-2) with GGUF quantization (Q2–Q8) for 12GB-VRAM machines, Lightning LoRA 4-step generation, JP→ZH/EN prompt auto-translation, and seed / temperature control for reproducibility.</div></div>
+          <div class="field"><div class="lbl">Outcome</div><div class="val"><div class="metrics"><span class="metric tnum">2m30s → 41s / image</span><span class="metric">low- &amp; high-VRAM pipelines</span></div></div></div>
+          <div class="field cc"><div class="lbl">Why it matters</div><div class="val">The same diffusion and VLM experience carried into the robotics research below.</div></div>
+        </div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-top">
+          <h3>Local-LLM guided chat with guardrails</h3>
           <span class="ai-badge">AI core</span>
         </div>
         <div class="grid">
           <div class="field wide"><div class="lbl">Problem</div><div class="val">A guided chat that runs on a local LLM and an embedding model only, and must answer from real data without inventing figures — a hallucinated amount is a business incident.</div></div>
-          <div class="field"><div class="lbl">Approach</div><div class="val">A prototype running on a local LLM (Gemma) and an embedding model only: structured filters narrow the candidates (SQL intended for production), vector search finds the closest matches, the LLM composes the conversation, and a guard checks the amounts in the answer against the source data.</div></div>
-          <div class="field"><div class="lbl">Outcome</div><div class="val"><div class="metrics"><span class="metric">integration tests 7/7 on real hardware</span><span class="metric">60 concurrent connections, zero errors</span><span class="metric">status: prototype</span></div></div></div>
+          <div class="field"><div class="lbl">Approach</div><div class="val">Runs on a local LLM (Gemma) and an embedding model only: structured filters narrow the candidates, vector search finds the closest matches, the LLM composes the conversation, and a guard checks the amounts in the answer against the source data.</div></div>
+          <div class="field"><div class="lbl">Outcome</div><div class="val"><div class="metrics"><span class="metric">integration tests 7/7 on real hardware</span><span class="metric">60 concurrent connections, zero errors</span><span class="metric">released as an internal system</span></div></div></div>
           <div class="field cc"><div class="lbl">Claude Code</div><div class="val">Developed inside Claude Code with the generator / judge separation described above.</div></div>
         </div>
       </div>
@@ -312,29 +317,29 @@
         <div class="grid">
           <div class="field wide"><div class="lbl">Problem</div><div class="val">Travel arrangement was manual, and real spend wasn't visible to management in any structured form.</div></div>
           <div class="field"><div class="lbl">Approach</div><div class="val">An AI-assisted booking flow plus an actuals pipeline that ingests real application history into BigQuery for management dashboards.</div></div>
-          <div class="field"><div class="lbl">Outcome</div><div class="val"><div class="metrics"><span class="metric tnum">5,756 records</span><span class="metric tnum">~¥47M tracked</span></div></div></div>
+          <div class="field"><div class="lbl">Outcome</div><div class="val"><div class="metrics"><span class="metric">past applications searchable in one place</span></div></div></div>
           <div class="field cc"><div class="lbl">Claude Code</div><div class="val">Built and verified data-first — every figure traced back to source rows.</div></div>
         </div>
       </div>
 
       <div class="proj">
         <div class="proj-top">
-          <h3>Internal knowledge RAG &amp; assistant</h3>
+          <h3>In-house AI agent for business data</h3>
           <span class="ai-badge">AI core</span>
         </div>
         <div class="grid">
-          <div class="field wide"><div class="lbl">Problem</div><div class="val">Company knowledge was scattered; people couldn't find prior decisions or documents quickly.</div></div>
-          <div class="field"><div class="lbl">Approach</div><div class="val">Vector-search RAG over the document base with an AI chat and a feedback loop, kept lean on cost.</div></div>
-          <div class="field"><div class="lbl">Outcome</div><div class="val"><div class="metrics"><span class="metric tnum">~¥5,400 / month</span><span class="metric">feedback loop</span></div></div></div>
-          <div class="field cc"><div class="lbl">Claude Code</div><div class="val">The same RAG pattern I later published as an open-source starter (below).</div></div>
+          <div class="field wide"><div class="lbl">Problem</div><div class="val">Staff needed answers from business data without learning each screen, and a confident wrong number is worse than no answer.</div></div>
+          <div class="field"><div class="lbl">Approach</div><div class="val">A tool-calling agent with guardrails. Code, not the model, settles dates, locations, data freshness, and whether a zero is real.</div></div>
+          <div class="field"><div class="lbl">Outcome</div><div class="val"><div class="metrics"><span class="metric">released to all users</span></div></div></div>
+          <div class="field cc"><div class="lbl">Design rule</div><div class="val">The model explains the numbers. It does not decide them.</div></div>
         </div>
       </div>
 
     </div>
 
     <div class="platform-panel">
-      <div class="pt">A multi-department business platform I architect</div>
-      <p>A shared platform hosting many <em>distinct</em> department systems on one FastAPI + BigQuery + React foundation. Each system below is its own product with its own users; the platform is the base they run on, the auth / permissions layer, and the deployment pipeline.</p>
+      <div class="pt">A shared platform for several departments</div>
+      <p>I design and run the platform (FastAPI, BigQuery, React). The tools below share its sign-in, permissions, and deployment.</p>
     </div>
 
     <div class="grp-head"><span class="gt">Systems on the platform</span></div>
@@ -346,9 +351,9 @@
           <span class="tag">Production</span>
         </div>
         <div class="grid">
-          <div class="field wide"><div class="lbl">Problem</div><div class="val">Ranking, ad-spend and sales signals across many locations were scattered; sales had no single operational dashboard, and rank-tracking config gaps went unnoticed.</div></div>
-          <div class="field"><div class="lbl">Approach</div><div class="val">FastAPI + SQLAlchemy on BigQuery (60+ tables), React 19 front end, GA4 / Search Console / ValueSERP ingestion on Cloud Run.</div></div>
-          <div class="field"><div class="lbl">Outcome</div><div class="val"><div class="metrics"><span class="metric tnum">172 keywords · 107+ endpoints</span><span class="metric tnum">16,807-line API → 13 routers</span></div></div></div>
+          <div class="field wide"><div class="lbl">Problem</div><div class="val">Ranking, ad-spend and sales signals were scattered; sales had no single operational dashboard, and rank-tracking config gaps went unnoticed.</div></div>
+          <div class="field"><div class="lbl">Approach</div><div class="val">FastAPI + SQLAlchemy on BigQuery, React 19 front end, GA4 / Search Console / ValueSERP ingestion on Cloud Run.</div></div>
+          <div class="field"><div class="lbl">Outcome</div><div class="val"><div class="metrics"><span class="metric tnum">12 screens: up to 8.4 s → about 0.1 s</span><span class="metric tnum">16,807-line API → 13 routers</span></div></div></div>
           <div class="field cc"><div class="lbl">Claude Code</div><div class="val">Drove the large refactor inside Claude Code; pre-commit / pre-push hooks enforced the quality gate.</div></div>
         </div>
       </div>
@@ -360,8 +365,8 @@
         </div>
         <div class="grid">
           <div class="field wide"><div class="lbl">Problem</div><div class="val">Fragile scraping fed the analytics layer, and silent ETL failures could go unnoticed until wrong numbers surfaced.</div></div>
-          <div class="field"><div class="lbl">Approach</div><div class="val">Retired scraping for a direct source-DB connection (cp932-aware), split collection into 9 parallel Cloud Run Jobs, added a 5-axis health check.</div></div>
-          <div class="field"><div class="lbl">Outcome</div><div class="val"><div class="metrics"><span class="metric tnum">116 tables / 1,388 cols</span><span class="metric tnum">full refresh ~30 min</span></div></div></div>
+          <div class="field"><div class="lbl">Approach</div><div class="val">Retired scraping for a direct source-DB connection (cp932-aware), split collection into parallel Cloud Run Jobs, and wrote health checks for silent failures.</div></div>
+          <div class="field"><div class="lbl">Outcome</div><div class="val"><div class="metrics"><span class="metric">scraping replaced by hourly database loads</span></div></div></div>
           <div class="field cc"><div class="lbl">Claude Code</div><div class="val">Silent failures like these are what the monitoring patterns in my OSS kit target.</div></div>
         </div>
       </div>
@@ -371,8 +376,8 @@
     <div class="sys-grid" style="margin-top:14px">
       <div class="sys">
         <div class="sh"><h4>Recruiting ATS</h4></div>
-        <div class="desc">A hiring-management system that parses application emails with LLM extraction and auto-registers candidates — turning an inbox into structured hiring data.</div>
-        <div class="row2"><b>Tech:</b> dedicated worktree · LLM email extraction<br><b>Status:</b> production — the recruiting team migrated from the old process (being retired in stages); ~20 users in the first month</div>
+        <div class="desc">A hiring-management system that parses application emails with LLM extraction and auto-registers candidates.</div>
+        <div class="row2"><b>Tech:</b> LLM email extraction<br><b>Status:</b> production — the recruiting team migrated from the old process (being retired in stages); ~20 users in the first month</div>
       </div>
       <div class="sys">
         <div class="sh"><h4>Recruiting analytics</h4></div>
@@ -397,7 +402,7 @@
       <div class="sys">
         <div class="sh"><h4>Production-dept system</h4></div>
         <div class="desc">Handles the production team's assessment, ad-effect measurement and asset management.</div>
-        <div class="row2"><b>Tech:</b> platform module<br><b>Status:</b> in operation</div>
+        <div class="row2"><b>Status:</b> in operation</div>
       </div>
       <div class="sys aisys">
         <div class="sh"><h4>SNS analytics aggregation</h4><span class="ai-badge">AI-adjacent</span></div>
@@ -412,7 +417,7 @@
       <div class="sys">
         <div class="sh"><h4>Opportunity &amp; reservation analytics</h4></div>
         <div class="desc">Opportunity-loss analysis and a reservation board running on the shared platform.</div>
-        <div class="row2"><b>Tech:</b> platform modules on FastAPI + BigQuery<br><b>Status:</b> in operation</div>
+        <div class="row2"><b>Tech:</b> FastAPI + BigQuery<br><b>Status:</b> in operation</div>
       </div>
     </div>
 
@@ -421,12 +426,12 @@
       <div class="proj">
         <div class="proj-top">
           <h3>Media-sync automation (Playwright RPA)</h3>
-          <span class="tag">Production · standalone</span>
+          <span class="tag">Partly in use · full rollout on hold</span>
         </div>
         <div class="grid">
-          <div class="field wide"><div class="lbl">Problem</div><div class="val">Store rosters had to be pushed to 18 external media platforms by hand across 23 stores — slow and error-prone, and a wrong write is destructive.</div></div>
+          <div class="field wide"><div class="lbl">Problem</div><div class="val">Listings had to be updated by hand on many external platforms. It was slow and error-prone, and a wrong write is destructive.</div></div>
           <div class="field"><div class="lbl">Approach</div><div class="val">Parallel Playwright automation with a dry-run → production gate, read-back verification before any write is trusted, Fernet-encrypted credentials, and a DB-keepalive watchdog.</div></div>
-          <div class="field"><div class="lbl">Outcome</div><div class="val"><div class="metrics"><span class="metric tnum">name-match 88.95% → 91.0%</span><span class="metric tnum">mapping 97–99%</span><span class="metric">duplicates removed: ≈36% less prod data, reversibly</span><span class="metric">9h TZ skew fixed (≈210k rows)</span></div></div></div>
+          <div class="field"><div class="lbl">Outcome</div><div class="val"><div class="metrics"><span class="metric tnum">full-rollout trial: 563 runs, no test failures</span></div></div></div>
           <div class="field cc"><div class="lbl">Claude Code</div><div class="val">Its safe-write pattern is the basis of the open-source safe-rpa-kit below.</div></div>
         </div>
       </div>
@@ -444,14 +449,9 @@
         <div class="row2"><b>Tech:</b> Whisper · FFmpeg · LLM<br><b>Status:</b> MVP</div>
       </div>
       <div class="sys">
-        <div class="sh"><h4>Photoshop-automation extension</h4></div>
-        <div class="desc">A Chrome extension that automates image-editing-software operations for the internal team.</div>
-        <div class="row2"><b>Tech:</b> Chrome extension · Photoshop scripting<br><b>Status:</b> internal tool</div>
-      </div>
-      <div class="sys">
-        <div class="sh"><h4>Expense-management hub</h4></div>
-        <div class="desc">A hub for managing IT expenses and costs, connected to the platform's cost data.</div>
-        <div class="row2"><b>Tech:</b> expense hub<br><b>Status:</b> internal tool</div>
+        <div class="sh"><h4>Photoshop UXP plugin (prototype)</h4></div>
+        <div class="desc">A UXP plugin for internal Photoshop work.</div>
+        <div class="row2"><b>Tech:</b> Photoshop UXP<br><b>Status:</b> prototype</div>
       </div>
     </div>
 
@@ -460,27 +460,26 @@
 
       <div class="proj">
         <div class="proj-top">
-          <h3>Agricultural physical AI — robot imitation learning</h3>
+          <h3>Robotics research (VLM + Diffusion Policy)</h3>
           <span class="ai-badge">AI research</span>
         </div>
         <div class="grid">
-          <div class="field wide"><div class="lbl">The project</div><div class="val">A 10-person, grant-funded program teaching a two-armed agricultural robot (grip + cut end-effector) generalizable behavior via a <b>VLM + Diffusion Policy</b> hybrid over a 224-dim action space (14×16 chunk), trained on A100 GPUs. Target: an international journal paper.</div></div>
-          <div class="field"><div class="lbl">My role</div><div class="val">Brought in for <b>diffusion-model &amp; VLM implementation know-how</b> from production image work (Diffusers / PyTorch / GGUF / LoRA · Florence-2); literature review; contributing to a study being prepared for journal submission.</div></div>
-          <div class="field"><div class="lbl">Division of work</div><div class="val">I contribute the diffusion / VLM implementation know-how, the literature review and planned co-authorship of the paper; imitation-learning specifics, robot control and mechanical / sensor design sit with the core robotics specialists.</div></div>
-          <div class="field cc"><div class="lbl">Why it matters</div><div class="val">Direct evidence my generative-AI practice reaches into embodied, physical AI.</div></div>
+          <div class="field wide"><div class="lbl">My role</div><div class="val">Contract R&amp;D member, June to July 2026. The project is on hold. I did not work on the physical robot.</div></div>
+          <div class="field"><div class="lbl">Work</div><div class="val">A literature review in which every cited source was confirmed to exist, and a pose-estimation experiment on public data.</div></div>
+          <div class="field"><div class="lbl">Outcome</div><div class="val"><div class="metrics"><span class="metric tnum">119 references checked</span><span class="metric tnum">pose mAP50-95 0.883</span></div></div></div>
         </div>
       </div>
 
       <div class="proj">
         <div class="proj-top">
-          <h3>Addiction-risk classification model (contract)</h3>
+          <h3>Risk-classification model (contract)</h3>
           <span class="ai-badge">ML</span>
         </div>
         <div class="grid">
-          <div class="field wide"><div class="lbl">Approach</div><div class="val">Feature engineering over multi-indicator behavioral data, pseudo-labeling, XGBoost / LightGBM, <b>SHAP</b> interpretation, statistical testing. Dockerized inference, spec grounded in academic literature.</div></div>
-          <div class="field"><div class="lbl">Measured &amp; reported to client (self-built 3-axis harness, ~470k rows)</div><div class="val"><div class="metrics"><span class="metric tnum">rank ρ 0.94 (median)</span><span class="metric tnum">SHAP top-5 = 99% of attribution</span></div></div></div>
-          <div class="field wide"><div class="lbl">Status</div><div class="val">Final delivery made in Sep 2026 (client acceptance in progress). Ported to the client's existing cloud inference stack with a 100% full-output match; wrote a retraining kit verified to reproduce the adopted model's predictions in a fresh environment.</div></div>
-          <div class="field cc"><div class="lbl">Verification-first</div><div class="val">Built the evaluation harness myself and validated the metrics' honesty — including the gap between predicted-label and true-label precision — rather than citing the flattering self-consistent figure.</div></div>
+          <div class="field wide"><div class="lbl">Approach</div><div class="val">Feature design, pseudo-labeling, XGBoost with <b>SHAP</b> explanations, and statistical testing. When the data for the original labels was unavailable, I designed a new labeling method that was adopted after expert review.</div></div>
+          <div class="field"><div class="lbl">Outcome</div><div class="val"><div class="metrics"><span class="metric tnum">190,725 of 190,725 rows matched after porting</span><span class="metric tnum">accepted Sep 2026</span></div></div></div>
+          <div class="field"><div class="lbl">Handover</div><div class="val">A retraining kit, verified to reproduce the adopted model's predictions in a fresh environment.</div></div>
+          <div class="field cc"><div class="lbl">Verification-first</div><div class="val">I built the evaluation harness myself and reported the gap between predicted-label and true-label precision, rather than citing the flattering self-consistent figure.</div></div>
         </div>
       </div>
 
@@ -490,13 +489,13 @@
     <div class="gallery">
       <div class="proj">
         <div class="proj-top">
-          <h3>Google-ads review AI — data pipeline &amp; RAG</h3>
-          <span class="tag">Adecco · 3y4m</span>
+          <h3>Advertising review — data pipeline &amp; RAG</h3>
+          <span class="tag">Staffing services company · Sep 2022 – Jan 2026</span>
         </div>
         <div class="grid">
           <div class="field wide"><div class="lbl">Problem</div><div class="val">Advertising review operations: answering inquiries about review results meant re-checking the review policies each time, and the review AI needed better training data.</div></div>
-          <div class="field wide"><div class="lbl">Approach</div><div class="val">Held a project lead / project manager role for the team throughout. Review-AI accuracy work on GCP: training-data pipeline, cleaning / preparation, model retraining and evaluation. With teammates in a supporting role, designed and built an <b>internal RAG assistant</b> (Gemini / Cloud Run) that searched the review policies and drafted answers with cited sources; a person made the final call.</div></div>
-          <div class="field"><div class="lbl">Outcome</div><div class="val"><div class="metrics"><span class="metric tnum">60 min → 5 min (12×)</span><span class="metric tnum">~400 hrs/month saved</span></div></div></div>
+          <div class="field wide"><div class="lbl">Approach</div><div class="val">Held a project lead / project manager role for the team throughout. Review-AI accuracy work on GCP: training-data pipeline, cleaning and preparation, creating retraining data, and checking results after retraining. With teammates in a supporting role, designed and built an <b>internal RAG assistant</b> (Gemini / Cloud Run) that searched the review policies and drafted answers with cited sources; a person made the final call.</div></div>
+          <div class="field"><div class="lbl">Outcome</div><div class="val"><div class="metrics"><span class="metric tnum">60 min → 5 min (estimate)</span><span class="metric tnum">≈400 staff-hours/month saved (estimate)</span></div></div></div>
           <div class="field cc"><div class="lbl">Foundation</div><div class="val">Turning review know-how into an AI tool the team used in daily work — the GCP data-to-training-to-RAG pipeline that underpins my current work.</div></div>
         </div>
       </div>
@@ -509,9 +508,7 @@
   <div class="wrap">
     <div class="sec-head"><span class="num">03</span><h2>Open source</h2></div>
     <p class="sec-intro">
-      The strongest answer to "can you actually use Claude Code?" is public code.
-      Every repo below was genericized from real engineering work — the business logic
-      and credentials are stripped out entirely (a few skills are adapted from public ones).
+      Generic versions of patterns I use at work, with no business logic or credentials. A few skills are adapted from public ones.
     </p>
     <div class="oss">
       <div class="card lead">
@@ -521,7 +518,7 @@
       </div>
       <div class="card lead">
         <h3>safe-rpa-kit</h3>
-        <p>Safe-by-default browser automation: dry-run default, a fail-closed write gate, and read-back verification — so RPA writes are impossible by accident, off by default, and not trusted until re-read.</p>
+        <p>Safe-by-default browser automation: dry-run default, a fail-closed write gate, and read-back verification — so writes are off by default and not trusted until re-read.</p>
         <span class="lic">MIT · github.com/daichiz-dev/safe-rpa-kit</span>
       </div>
       <div class="card lead">
@@ -531,7 +528,7 @@
       </div>
       <div class="card">
         <h3>fastapi-llm-rag-starter</h3>
-        <p>Production-ready FastAPI + RAG starter with pluggable LLM providers (Claude / Gemini), ChromaDB, and offline-runnable tests. CI green.</p>
+        <p>FastAPI + RAG starter with pluggable LLM providers (Claude / Gemini), ChromaDB, and offline-runnable tests.</p>
         <span class="lic">github.com/daichiz-dev/fastapi-llm-rag-starter</span>
       </div>
       <div class="card">
@@ -573,7 +570,7 @@
       <div class="row"><div class="k">ML / DL</div><div class="v">PyTorch, Diffusers, Transformers · XGBoost, LightGBM, SHAP · data prep → training → evaluation on GCP</div></div>
       <div class="row"><div class="k">AI / LLM</div><div class="v">Claude / GPT / Gemini APIs — Batch, Structured Outputs, Prompt Cache · RAG, ChromaDB, embeddings, HITL</div></div>
       <div class="row"><div class="k">Local models</div><div class="v">Gemma, Qwen, Bonsai 2, Whisper · Ollama, llama.cpp, MLX (Apple Silicon) · Qwen-Image-Edit, Florence-2, FLUX.1, Stable Diffusion 1.5 · ComfyUI, GGUF quantization, Lightning LoRA</div></div>
-        <div class="row"><div class="k">Automation</div><div class="v">Playwright (parallel, 18 platforms), Apify, BeautifulSoup</div></div>
+        <div class="row"><div class="k">Automation</div><div class="v">Playwright (parallel), Apify, BeautifulSoup</div></div>
       <div class="row"><div class="k">Frontend</div><div class="v">React 18/19, Vite, TailwindCSS, React Query, Recharts</div></div>
       <div class="row"><div class="k">Quality</div><div class="v">Docker, GitHub Actions, pytest / Vitest / Playwright Test, pre-commit, git worktree</div></div>
     </div>
